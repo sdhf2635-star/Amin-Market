@@ -33,18 +33,20 @@ nav a:hover{color:var(--navy);background:var(--gold);transform:translateY(-2px)}
 section{padding:55px 6%}
 .section-title{text-align:center;color:var(--navy);font-size:27px;margin-bottom:30px}
 .section-title:after{content:"";display:block;width:65px;height:3px;background:var(--gold);margin:10px auto}
+
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;align-items:stretch}
-.card{background:linear-gradient(145deg,#fff,#f3f6fa);padding:28px 22px;border-radius:16px;border:1px solid #e0e6ee;border-bottom:4px solid var(--gold);box-shadow:0 6px 20px #07182e14;text-align:center;transition:transform .3s,box-shadow .3s}
-.card:hover{transform:translateY(-5px);box-shadow:0 12px 28px #07182e26}
+.card{background:linear-gradient(145deg,#fff,#f3f6fa);padding:28px 22px;border-radius:16px;border:1px solid #e0e6ee;border-bottom:4px solid var(--gold);box-shadow:0 6px 20px rgba(7,24,46,.08);text-align:center;transition:.3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(7,24,46,.15)}
 .card p{color:#536174;line-height:1.9}
 .card .symbol{display:inline-flex;align-items:center;justify-content:center;width:75px;height:75px;margin-bottom:16px;border-radius:20px;background:linear-gradient(135deg,#fff1c9,#f7d77d);font-size:38px}
 .card h3{color:var(--navy);margin-bottom:12px;font-size:19px}
 .product-price{display:block;color:#b8860b;font-weight:bold;font-size:17px;margin:18px 0;padding:10px;background:#fff4d6;border-radius:8px}
-.product-image{display:block;width:130px;max-width:100%;height:130px;object-fit:contain;margin:10px auto;border-radius:12px;border:1px solid #e0e6ee;background:white}
-.product-button,.details-button{display:inline-block;padding:11px 18px;margin:6px 3px;border:2px solid var(--gold);border-radius:8px;text-decoration:none;font-weight:bold;transition:.3s}
+.product-image{display:block;width:130px;max-width:130px;height:auto;max-height:130px;object-fit:contain;margin:10px auto;border-radius:12px;border:1px solid #e0e6ee;background:#fff}
+.product-button,.details-button{display:inline-block;padding:11px 22px;margin:8px 3px;border:2px solid var(--gold);border-radius:8px;text-decoration:none;font-weight:bold;transition:.3s}
 .product-button{background:var(--navy);color:var(--gold)}
 .details-button{background:#fff4d6;color:#173d65}
 .product-button:hover,.details-button:hover{background:var(--gold);color:var(--navy);transform:translateY(-3px)}
+
 .about{background:linear-gradient(135deg,#f4f7fb,#fff);text-align:center;padding:65px 20px;border-top:1px solid #e0e6ee;border-bottom:1px solid #e0e6ee}
 .about p{max-width:850px;margin:20px auto 0;color:#536174;font-size:16px;line-height:2.2}
 .about h3{color:var(--navy);margin-top:25px}
@@ -147,6 +149,7 @@ footer strong{color:var(--gold);font-size:17px}
 </section>
 
 
+
 <section id="products">
 <h2 class="section-title" data-i="productTitle">نرم‌افزارها و محصولات</h2>
 <div class="grid">
@@ -160,8 +163,8 @@ footer strong{color:var(--gold);font-size:17px}
 </div>
 <div class="card product-card">
 <div class="symbol">🕌</div>
-<img src="images/seerah.png" alt="آموزش سیرت النبی" class="product-image">
-<h3 data-i="p2">آموزش سیرت النبی</h3><p data-i="p2d">برنامه آموزشی کودکان به زبان دری و پشتو</p>
+<img src="images/seerah.png" alt="آموزش سیرت‌النبی" class="product-image">
+<h3 data-i="p2">آموزش سیرت‌النبی</h3><p data-i="p2d">برنامه آموزشی کودکان به زبان دری و پشتو</p>
 <div class="product-price">قیمت: پس از درخواست</div>
 <a href="#order" class="product-button">سفارش محصول</a>
 <a href="#details-seerah" class="details-button">مشاهده جزئیات</a>
