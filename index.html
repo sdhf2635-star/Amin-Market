@@ -8,427 +8,67 @@
 <title>AMIN MARKET | Digital Solutions</title>
 
 <style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--navy:#07182e;--navy2:#102b4c;--gold:#e5b943;--white:#fff;--light:#f3f6fa;--text:#26364a}
+body{font-family:Tahoma,Arial,sans-serif;background:var(--light);color:var(--text);line-height:1.8}
+header{background:linear-gradient(135deg,#07182e,#173d65);color:white;padding:18px 5%;border-bottom:3px solid var(--gold);box-shadow:0 4px 15px #0003;position:relative;z-index:10}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:25px;font-weight:bold;color:var(--gold)}
+.logo span{color:white}
+.languages{display:flex;flex-wrap:wrap;gap:7px}
+.languages button{background:transparent;color:white;border:1px solid var(--gold);border-radius:6px;padding:7px 12px;cursor:pointer;font-weight:bold}
+.languages button.active,.languages button:hover{background:var(--gold);color:var(--navy)}
+nav{display:flex;flex-wrap:wrap;gap:22px;margin-top:15px;padding-top:12px;border-top:1px solid #34465c}
+nav a{color:white;text-decoration:none;font-size:14px;font-weight:bold;padding:7px 10px;border-radius:6px;transition:.3s}
+nav a:hover{color:var(--navy);background:var(--gold);transform:translateY(-2px)}
+.hero{background:radial-gradient(circle at top,#244d78 0%,transparent 55%),linear-gradient(135deg,#07182e,#173d65,#0b1424);color:white;text-align:center;padding:100px 20px;border-bottom:2px solid var(--gold)}
+.hero-badge{display:inline-block;color:var(--gold);border:1px solid var(--gold);border-radius:30px;padding:7px 20px;margin-bottom:20px;font-size:14px}
+.hero h1{color:var(--gold);font-size:40px;margin-bottom:18px;text-shadow:0 3px 12px #0006}
+.hero p{max-width:750px;margin:0 auto 28px;font-size:18px;line-height:2}
+.main-button,.secondary-button{display:inline-block;padding:13px 28px;margin:10px 6px;border-radius:9px;text-decoration:none;font-weight:bold;transition:.3s}
+.main-button{background:var(--gold);color:var(--navy);border:2px solid var(--gold)}
+.secondary-button{background:transparent;color:white;border:2px solid var(--gold)}
+.main-button:hover,.secondary-button:hover{transform:translateY(-3px);box-shadow:0 7px 18px #0005}
+section{padding:55px 6%}
+.section-title{text-align:center;color:var(--navy);font-size:27px;margin-bottom:30px}
+.section-title:after{content:"";display:block;width:65px;height:3px;background:var(--gold);margin:10px auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;align-items:stretch}
+.card{background:linear-gradient(145deg,#fff,#f3f6fa);padding:28px 22px;border-radius:16px;border:1px solid #e0e6ee;border-bottom:4px solid var(--gold);box-shadow:0 6px 20px #07182e14;text-align:center;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 28px #07182e26}
+.card p{color:#536174;line-height:1.9}
+.card .symbol{display:inline-flex;align-items:center;justify-content:center;width:75px;height:75px;margin-bottom:16px;border-radius:20px;background:linear-gradient(135deg,#fff1c9,#f7d77d);font-size:38px}
+.card h3{color:var(--navy);margin-bottom:12px;font-size:19px}
+.product-price{display:block;color:#b8860b;font-weight:bold;font-size:17px;margin:18px 0;padding:10px;background:#fff4d6;border-radius:8px}
+.product-image{display:block;width:130px;max-width:100%;height:130px;object-fit:contain;margin:10px auto;border-radius:12px;border:1px solid #e0e6ee;background:white}
+.product-button,.details-button{display:inline-block;padding:11px 18px;margin:6px 3px;border:2px solid var(--gold);border-radius:8px;text-decoration:none;font-weight:bold;transition:.3s}
+.product-button{background:var(--navy);color:var(--gold)}
+.details-button{background:#fff4d6;color:#173d65}
+.product-button:hover,.details-button:hover{background:var(--gold);color:var(--navy);transform:translateY(-3px)}
+.about{background:linear-gradient(135deg,#f4f7fb,#fff);text-align:center;padding:65px 20px;border-top:1px solid #e0e6ee;border-bottom:1px solid #e0e6ee}
+.about p{max-width:850px;margin:20px auto 0;color:#536174;font-size:16px;line-height:2.2}
+.about h3{color:var(--navy);margin-top:25px}
+.order{background:linear-gradient(135deg,#e9eef5,#f7f9fc);padding:65px 20px}
+.order-box{max-width:650px;margin:auto;background:white;padding:35px;border-radius:18px;border:1px solid #e0e6ee;border-top:5px solid var(--gold);box-shadow:0 10px 30px #07182e1a}
+input,select,textarea{display:block;width:100%;padding:14px;margin:14px 0;border:1px solid #cbd5e1;border-radius:9px;font-family:inherit;font-size:15px;background:#f9fbfd;color:#172b45}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px #e5b94326}
+textarea{min-height:120px;resize:vertical}
+.submit{width:100%;padding:15px;border:2px solid var(--gold);border-radius:9px;background:var(--navy);color:var(--gold);font-size:17px;font-weight:bold;cursor:pointer}
+.submit:hover{background:var(--gold);color:var(--navy)}
+footer{background:linear-gradient(135deg,#07182e,#173d65);color:#e8edf5;text-align:center;padding:35px 15px;border-top:4px solid var(--gold);line-height:2}
+footer strong{color:var(--gold);font-size:17px}
+@media(max-width:600px){
+ .top{justify-content:center;text-align:center}
+ .hero{padding:65px 15px}
+ .hero h1{font-size:27px}
+ .hero p{font-size:15px}
+ .hero-buttons{display:flex;flex-direction:column;align-items:center}
+ .main-button,.secondary-button{width:90%;max-width:280px;text-align:center}
+ nav{justify-content:center;gap:10px}
+ section{padding:40px 5%}
+ .order-box{padding:22px}
 }
 
-:root {
-    --navy: #07182e;
-    --navy2: #102b4c;
-    --gold: #e5b943;
-    --white: #ffffff;
-    --light: #f3f6fa;
-    --text: #26364a;
-}
-
-body {
-    font-family: Tahoma, Arial, sans-serif;
-    background: var(--light);
-    color: var(--text);
-    line-height: 1.8;
-}
-
-header {
-    background: linear-gradient(135deg, #07182e, #173d65);
-    color: white;
-    padding: 18px 5%;
-    border-bottom: 3px solid var(--gold);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
-    position: relative;
-    z-index: 10;
-}
-
-.top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 15px;
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: bold;
-    color: var(--gold);
-}
-
-.logo span {
-    color: white;
-}
-
-.languages {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-}
-
-.languages button {
-    background: transparent;
-    color: white;
-    border: 1px solid var(--gold);
-    border-radius: 6px;
-    padding: 7px 12px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-.languages button.active,
-.languages button:hover {
-    background: var(--gold);
-    color: var(--navy);
-}
-
-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 22px;
-    margin-top: 15px;
-    padding-top: 12px;
-    border-top: 1px solid #34465c;
-}
-
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: bold;
-    padding: 7px 10px;
-    border-radius: 6px;
-    transition: 0.3s;
-}
-    text-decoration: none;
-    font-size: 14px;
-}
-
-nav a:hover {
-    color: var(--navy);
-    background: var(--gold);
-    transform: translateY(-2px);
-}
-.hero {
-    background:
-        radial-gradient(circle at top, #244d78 0%, transparent 55%),
-        linear-gradient(135deg, #07182e, #173d65, #0b1424);
-    color: white;
-    text-align: center;
-    padding: 100px 20px;
-    border-bottom: 2px solid var(--gold);
-}
-
-.hero-badge {
-    display: inline-block;
-    color: var(--gold);
-    border: 1px solid var(--gold);
-    border-radius: 30px;
-    padding: 7px 20px;
-    margin-bottom: 20px;
-    font-size: 14px;
-}
-
-.hero h1 {
-    color: var(--gold);
-    font-size: 40px;
-    margin-bottom: 18px;
-    text-shadow: 0 3px 12px rgba(0,0,0,0.4);
-}
-
-.hero p {
-    max-width: 750px;
-    margin: 0 auto 28px;
-    font-size: 18px;
-    line-height: 2;
-}
-}
-.main-button,
-.secondary-button {
-    display: inline-block;
-    padding: 13px 28px;
-    margin: 10px 6px;
-    border-radius: 9px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: 0.3s;
-}
-
-.main-button {
-    background: var(--gold);
-    color: var(--navy);
-    border: 2px solid var(--gold);
-}
-
-.secondary-button {
-    background: transparent;
-    color: white;
-    border: 2px solid var(--gold);
-}
-
-.main-button:hover,
-.secondary-button:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 7px 18px rgba(0,0,0,0.3);
-}
-section {
-    padding: 55px 6%;
-}
-
-.section-title {
-    text-align: center;
-    color: var(--navy);
-    font-size: 27px;
-    margin-bottom: 30px;
-}
-
-.section-title::after {
-    content: "";
-    display: block;
-    width: 65px;
-    height: 3px;
-    background: var(--gold);
-    margin: 10px auto;
-}
-
-.grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 24px;
-    align-items: stretch;
-}
-.card {
-    background: linear-gradient(145deg, #ffffff, #f3f6fa);
-    padding: 28px 22px;
-    border-radius: 16px;
-    border: 1px solid #e0e6ee;
-    border-bottom: 4px solid var(--gold);
-    box-shadow: 0 6px 20px rgba(7, 24, 46, 0.08);
-    text-align: center;
-    transition: transform 0.3s, box-shadow 0.3s;
-}
-
-.card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 12px 28px rgba(7, 24, 46, 0.15);
-}
-
-.card p {
-    color: #536174;
-    line-height: 1.9;
-}
-.card .symbol {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 75px;
-    height: 75px;
-    margin-bottom: 16px;
-    border-radius: 20px;
-    background: linear-gradient(135deg, #fff1c9, #f7d77d);
-    font-size: 38px;
-    box-shadow: 0 4px 12px rgba(214, 170, 69, 0.18);
-}
-
-.card h3 {
-    color: var(--navy);
-    margin-bottom: 12px;
-    font-size: 19px;
-}
-  .product-price {
-    display: block;
-    color: #b8860b;
-    font-weight: bold;
-    font-size: 17px;
-    margin: 18px 0;
-    padding: 10px;
-    background: #fff4d6;
-    border-radius: 8px;
-}
-.product-image {
-    display: block;
-    width: 130px;
-    max-width: 130px;
-    height: auto;
-    max-height: 130px;
-    object-fit: contain;
-    margin: 10px auto;
-    border-radius: 12px;
-    border: 1px solid #e0e6ee;
-    background: #ffffff;
-}
-.product-button {
-    display: inline-block;
-    background: var(--navy);
-    color: var(--gold);
-    padding: 11px 22px;
-    border: 2px solid var(--gold);
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: 0.3s;
-}
-.product-button:hover {
-    background: var(--gold);
-    color: var(--navy);
-    transform: translateY(-3px);
-}
-.details-button {
-    display: inline-block;
-    background: #fff4d6;
-    color: #173d65;
-    padding: 11px 22px;
-    margin: 8px 3px;
-    border: 2px solid #d6aa45;
-    border-radius: 8px;
-    text-decoration: none;
-    font-weight: bold;
-    transition: 0.3s;
-}
-.details-button:hover {
-    background: #d6aa45;
-    color: #07182e;
-    transform: translateY(-3px);
-}
-.about {
-    background: linear-gradient(135deg, #f4f7fb, #ffffff);
-    text-align: center;
-    padding: 65px 20px;
-    border-top: 1px solid #e0e6ee;
-    border-bottom: 1px solid #e0e6ee;
-}
-
-.about p {
-    max-width: 850px;
-    margin: 20px auto 0;
-    color: #536174;
-    font-size: 16px;
-    line-height: 2.2;
-}
-
-.order {
-    background: linear-gradient(135deg, #e9eef5, #f7f9fc);
-    padding: 65px 20px;
-}
-
-.order-box {
-    max-width: 650px;
-    margin: auto;
-    background: white;
-    padding: 35px;
-    border-radius: 18px;
-    border: 1px solid #e0e6ee;
-    border-top: 5px solid var(--gold);
-    box-shadow: 0 10px 30px rgba(7, 24, 46, 0.10);
-}
-
-input, select, textarea {
-    display: block;
-    width: 100%;
-    padding: 14px;
-    margin: 14px 0;
-    border: 1px solid #cbd5e1;
-    border-radius: 9px;
-    font-family: inherit;
-    font-size: 15px;
-    background: #f9fbfd;
-    color: #172b45;
-    outline: none;
-    transition: 0.3s;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-    border-color: var(--gold);
-    background: white;
-    box-shadow: 0 0 0 3px rgba(229, 185, 67, 0.15);
-}
-
-textarea {
-    min-height: 120px;
-    resize: vertical;
-}
-
-.submit {
-    width: 100%;
-    padding: 15px;
-    border: 2px solid var(--gold);
-    border-radius: 9px;
-    background: var(--navy);
-    color: var(--gold);
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.submit:hover {
-    background: var(--gold);
-    color: var(--navy);
-    transform: translateY(-3px);
-    box-shadow: 0 7px 18px rgba(0,0,0,0.18);
-}
-
-footer {
-    background: linear-gradient(135deg, #07182e, #173d65);
-    color: #e8edf5;
-    text-align: center;
-    padding: 35px 15px;
-    border-top: 4px solid var(--gold);
-    box-shadow: 0 -4px 18px rgba(7, 24, 46, 0.12);
-    line-height: 2;
-}
-
-footer strong {
-    color: var(--gold);
-    font-size: 17px;
-}
-
-@media(max-width:600px) {
-    .top {
-        justify-content: center;
-        text-align: center;
-    }
-
-    .hero {
-        padding: 65px 15px;
-    }
-
-    .hero h1 {
-        font-size: 27px;
-    }
-
-    .hero p {
-        font-size: 15px;
-    }
-
-    .hero-badge {
-        font-size: 12px;
-        padding: 6px 14px;
-    }
-
-    .hero-buttons {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .main-button,
-    .secondary-button {
-        width: 90%;
-        max-width: 280px;
-        text-align: center;
-        margin: 7px 0;
-    }
-
-    nav {
-        justify-content: center;
-        gap: 13px;
-    }
-
-    section {
-        padding: 40px 5%;
-    }
-}
 </style>
 </head>
 
@@ -506,84 +146,45 @@ footer strong {
     </div>
 </section>
 
+
 <section id="products">
-    <h2 class="section-title" data-i="productTitle">نرم‌افزارها و محصولات</h2>
-
-    <div class="grid"><div class="card product-card">
-    <div class="symbol">📖</div>
-      <img src="images/noor-quran.png" alt="نرم‌افزار نور قرآن" class="product-image" style="width:130px !important; max-width:130px !important; height:auto !important; display:block; margin:10px auto;">
-    <h3>نور قرآن</h3>
-    <p data-i="p1">برنامه آموزشی قرآن کریم به زبان دری</p>
-
-    <div class="product-price">
-        قیمت: پس از درخواست
-    </div>
-
-    <a href="#order" class="product-button">
-        سفارش محصول
-        </a>
-
-    <a href="#details-quran" class="details-button">
-        مشاهده جزئیات
-    </a>
+<h2 class="section-title" data-i="productTitle">نرم‌افزارها و محصولات</h2>
+<div class="grid">
+<div class="card product-card">
+<div class="symbol">📖</div>
+<img src="images/noor-quran.png" alt="نور قرآن" class="product-image">
+<h3>نور قرآن</h3><p data-i="p1">برنامه آموزشی قرآن کریم به زبان دری</p>
+<div class="product-price">قیمت: پس از درخواست</div>
+<a href="#order" class="product-button">سفارش محصول</a>
+<a href="#details-quran" class="details-button">مشاهده جزئیات</a>
 </div>
-
-        <div class="card">
-            <div class="card product-card">
-    <div class="symbol">🕌</div>
-              <img src="images/seerah.png" alt="آموزش سیرت‌النبی" class="product-image" style="width:130px !important; max-width:130px !important; height:auto !important; display:block; margin:10px auto;">
-    <h3 data-i="p2">آموزش سیرت النبی</h3>
-    <p data-i="p2d">برنامه آموزشی کودکان به زبان دری و پشتو</p>
-
-    <div class="product-price">
-        قیمت: پس از درخواست
-    </div><a href="#details-seerah" class="details-button">
-    مشاهده جزئیات
-</a>
-    <a href="#order" class="product-button">
-        سفارش محصول
-    </a>
+<div class="card product-card">
+<div class="symbol">🕌</div>
+<img src="images/seerah.png" alt="آموزش سیرت النبی" class="product-image">
+<h3 data-i="p2">آموزش سیرت النبی</h3><p data-i="p2d">برنامه آموزشی کودکان به زبان دری و پشتو</p>
+<div class="product-price">قیمت: پس از درخواست</div>
+<a href="#order" class="product-button">سفارش محصول</a>
+<a href="#details-seerah" class="details-button">مشاهده جزئیات</a>
 </div>
-
-        <div class="card product-card">
-    <div class="symbol">🧮</div>
-          <img src="images/store-management.png" alt="نرم‌افزار مدیریت فروشگاه" class="product-image" style="width:130px !important; max-width:130px !important; height:auto !important; display:block; margin:10px auto;">
-    <h3 data-i="p3">مدیریت فروشگاه</h3>
-    <p data-i="p3d">حسابداری، فروش، موجودی و گزارش مالی</p>
-
-    <div class="product-price">
-        قیمت: پس از درخواست
-    </div>
-
-    <a href="#order" class="product-button">
-        سفارش محصول
-    </a>
-
-    <a href="#details-shop" class="details-button">
-        مشاهده جزئیات
-    </a>
+<div class="card product-card">
+<div class="symbol">🧮</div>
+<img src="images/store-management.png" alt="مدیریت فروشگاه" class="product-image">
+<h3 data-i="p3">مدیریت فروشگاه</h3><p data-i="p3d">حسابداری، فروش، موجودی و گزارش مالی</p>
+<div class="product-price">قیمت: پس از درخواست</div>
+<a href="#order" class="product-button">سفارش محصول</a>
+<a href="#details-shop" class="details-button">مشاهده جزئیات</a>
 </div>
-
-        <div class="card product-card">
-    <div class="symbol">📱</div>
-          <img src="images/custom-apps.png" alt="برنامه‌های اختصاصی" class="product-image" style="width:130px !important; max-width:130px !important; height:auto !important; display:block; margin:10px auto;">
-    <h3 data-i="p4">برنامه‌های اختصاصی</h3>
-    <p data-i="p4d">طراحی برنامه مطابق نیاز مشتری</p>
-
-    <div class="product-price">
-        قیمت: پس از درخواست
-    </div>
-
-    <a href="#order" class="product-button">
-    سفارش محصول
-</a>
-
-<a href="#details-custom" class="details-button">
-    مشاهده جزئیات
-</a>
+<div class="card product-card">
+<div class="symbol">📱</div>
+<img src="images/custom-apps.png" alt="برنامه‌های اختصاصی" class="product-image">
+<h3 data-i="p4">برنامه‌های اختصاصی</h3><p data-i="p4d">طراحی برنامه مطابق نیاز مشتری</p>
+<div class="product-price">قیمت: پس از درخواست</div>
+<a href="#order" class="product-button">سفارش محصول</a>
+<a href="#details-custom" class="details-button">مشاهده جزئیات</a>
 </div>
-    </div>
+</div>
 </section>
+
 <section id="details-quran" class="about">
     <h2 class="section-title">معرفی نرم‌افزار نور قرآن</h2>
 
@@ -663,17 +264,18 @@ footer strong {
     </a>
 </section>
 
+
 <section class="about" id="management-message">
-    <h2 class="section-title" data-i="mgTitle">پیام مدیریت و خدمات ما</h2>
-    <p data-i="mgIntro"></p>
-    <p data-i="mgMission"></p>
-    <h3 data-i="mgServicesTitle"></h3>
-    <p data-i="mgServices"></p>
-    <h3 data-i="mgOfferTitle"></h3>
-    <p data-i="mgOffer"></p>
-    <p data-i="mgAvailability"></p>
-    <p data-i="mgClosing"></p>
-    <p><strong data-i="mgSignature"></strong></p>
+<h2 class="section-title" data-i="mgTitle">پیام مدیریت و خدمات ما</h2>
+<p data-i="mgIntro">سلام و درود بر هموطنان عزیز! ما در AMIN MARKET برای فراهم‌سازی سهولت‌های گسترده، ارائه خدمات دیجیتالی معیاری و کمک به پیشرفت جامعه در کنار شما هستیم.</p>
+<p data-i="mgMission">باور داریم فناوری و راه‌حل‌های هوشمند در مدرن‌سازی کشور، افزایش بهره‌وری و رشد کسب‌وکارها نقش مهمی دارند. هدف ما فراهم‌سازی زمینه پیشرفت و موفقیت بیشتر شماست.</p>
+<h3 data-i="mgServicesTitle">خدمات و محصولات ما</h3>
+<p data-i="mgServices">طراحی دیتابیس و سیستم‌های مدیریت اطلاعات؛ برنامه‌های آموزشی و مدیریتی برای مکاتب، مدارس، کورس‌ها و مراکز علمی؛ سیستم‌های حسابداری و مدیریت مالی؛ برنامه‌های مدیریت مارکیت‌ها، فروشگاه‌ها و مراکز تجارتی؛ سیستم‌های مدیریتی فابریکه‌ها؛ مدیریت منابع و موجودی؛ و طراحی نرم‌افزارهای اختصاصی مطابق نیاز مشتریان.</p>
+<h3 data-i="mgOfferTitle">پیشنهاد ویژه ما برای شما</h3>
+<p data-i="mgOffer">اگر به برنامه‌ای خاص با امکانات مورد نیاز خود ضرورت دارید، درخواست شما با دقت بررسی شده و مطابق خواست‌تان طراحی و توسعه داده می‌شود.</p>
+<p data-i="mgAvailability">تیم AMIN MARKET به‌صورت ۲۴ ساعته آماده پاسخ‌گویی، مشاوره و دریافت سفارش‌های شما است.</p>
+<p data-i="mgClosing">بیایید با هم گام‌های مؤثری به سوی آینده‌ای دیجیتالی، مدرن و پیشرفته برداریم.</p>
+<p><strong data-i="mgSignature">با احترام، عزیزالله امین</strong></p>
 </section>
 
 <section class="about" id="about">
@@ -943,7 +545,6 @@ function changeLang(lang) {
 
 // نمایش زبان دری هنگام بازشدن اولیه سایت
 changeLang("fa");
-
 
 document.getElementById("orderForm").addEventListener("submit", function(event) {
     event.preventDefault();
