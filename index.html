@@ -71,6 +71,53 @@ footer strong{color:var(--gold);font-size:17px}
  .order-box{padding:22px}
 }
 
+
+/* AMIN MARKET visibility and responsive safety repair */
+html, body {
+  min-height: 100%;
+  background: #f4f6fb !important;
+  color: #14213d !important;
+}
+body {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  overflow-x: hidden !important;
+}
+header, nav, main, section, footer, #management,
+.hero, .container, .grid, .card, form {
+  visibility: visible;
+  opacity: 1;
+}
+#management {
+  display: block !important;
+  min-height: 100px;
+  padding: 35px 5%;
+  margin: 25px auto;
+  color: #14213d !important;
+  background: #ffffff !important;
+  border: 1px solid #d9b45b;
+  border-radius: 14px;
+  line-height: 2;
+}
+#management h1, #management h2, #management h3,
+#management p, #management li {
+  color: #14213d !important;
+  line-height: 2;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+input, select, textarea, button {
+  max-width: 100%;
+  font: inherit;
+}
+@media (max-width: 600px) {
+  body { font-size: 15px; }
+  img { object-fit: contain; }
+}
+
 </style>
 </head>
 
