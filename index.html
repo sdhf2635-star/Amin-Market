@@ -354,5 +354,238 @@ footer strong{color:#f1c75b}
 
 <!-- JavaScript temporarily isolated for white-screen repair -->
 
+<script>
+const translations = {
+fa: {
+home:"خانه", services:"خدمات", products:"نرم‌افزارها",
+about:"درباره ما", order:"سفارش", contact:"تماس",
+welcome:"به AMIN MARKET خوش آمدید",
+slogan:"مرکز طراحی نرم‌افزار، سیستم‌های تجارتی و راه‌حل‌های دیجیتالی",
+explore:"مشاهده محصولات", serviceTitle:"خدمات ما",
+s1:"ساخت نرم‌افزار", s1d:"طراحی برنامه‌های اختصاصی برای تجارت و آموزش",
+s2:"طراحی وب‌سایت", s2d:"ساخت وب‌سایت و سیستم‌های آنلاین",
+s3:"مدیریت تجارت", s3d:"سیستم حسابداری، فروش و مدیریت اجناس",
+s4:"خدمات تخنیکی", s4d:"نصب، راه‌اندازی و آموزش استفاده از برنامه‌ها",
+productTitle:"نرم‌افزارها و محصولات",
+p1:"برنامه آموزشی قرآن کریم به زبان دری",
+p2:"آموزش سیرت النبی", p2d:"برنامه آموزشی کودکان به زبان دری و پشتو",
+p3:"مدیریت فروشگاه", p3d:"حسابداری، فروش، موجودی و گزارش مالی",
+p4:"برنامه‌های اختصاصی", p4d:"طراحی برنامه مطابق نیاز مشتری",
+aboutTitle:"درباره AMIN MARKET",
+aboutText:"AMIN MARKET یک مرکز ارائه خدمات دیجیتالی است. هدف ما ساخت نرم‌افزارهای مفید، آسان و کاربردی برای آموزش، تجارت و مدیریت فعالیت‌های روزمره است.",
+orderTitle:"درخواست سفارش",
+orderIntro:"برای درخواست ساخت نرم‌افزار یا دریافت معلومات، مشخصات خود را وارد کنید.",
+option1:"خرید نرم‌افزار", option2:"ساخت وب‌سایت",
+option3:"ساخت برنامه اختصاصی", option4:"سایر درخواست‌ها",
+send:"ثبت درخواست", contactTitle:"تماس با ما",
+contactText:"برای معلومات بیشتر و سفارش محصولات با ما در تماس شوید.",
+footerText:"راه‌حل‌های هوشمند برای آینده بهتر",
+name:"نام شما", phone:"شماره تماس",
+
+message:"توضیحات درخواست شما",
+mgTitle:"پیام مدیریت و خدمات ما",
+mgIntro:"سلام و درود بر هموطنان عزیز! ما در AMIN MARKET برای فراهم‌سازی سهولت‌های گسترده، ارائه خدمات دیجیتالی معیاری و کمک به پیشرفت جامعه در کنار شما هستیم.",
+mgMission:"باور داریم فناوری و راه‌حل‌های هوشمند در مدرن‌سازی کشور، افزایش بهره‌وری و رشد کسب‌وکارها نقش مهمی دارند. هدف ما فراهم‌سازی زمینه پیشرفت و موفقیت بیشتر شماست.",
+mgServicesTitle:"خدمات و محصولات ما",
+mgServices:"طراحی دیتابیس و سیستم‌های مدیریت اطلاعات؛ برنامه‌های آموزشی و مدیریتی برای مکاتب دولتی و خصوصی، مدارس، کورس‌ها و مراکز علمی؛ سیستم‌های حسابداری و مدیریت مالی؛ برنامه‌های مدیریت مارکیت‌ها، فروشگاه‌ها و مراکز تجارتی؛ سیستم‌های مدیریتی و کنترولی فابریکه‌ها و واحدهای تولیدی؛ سیستم‌های مدیریت منابع، موجودی و امکانات؛ و طراحی نرم‌افزارهای اختصاصی مطابق نیاز و ظرفیت مورد نظر مشتریان.",
+mgOfferTitle:"پیشنهاد ویژه ما برای شما",
+mgOffer:"اگر به برنامه‌ای خاص با امکانات و ظرفیت‌های مورد نیاز خود ضرورت دارید، درخواست شما با دقت بررسی شده و مطابق خواست‌تان طراحی و توسعه داده می‌شود.",
+mgAvailability:"تیم AMIN MARKET به‌صورت ۲۴ ساعته آماده پاسخ‌گویی، مشاوره و دریافت سفارش‌های شما است.",
+mgClosing:"بیایید با هم گام‌های مؤثری به سوی آینده‌ای دیجیتالی، مدرن و پیشرفته برداریم.",
+mgSignature:"با احترام، عزیزالله امین"
+
+},
+ps: {
+home:"کور", services:"خدمتونه", products:"سافټویرونه",
+about:"زموږ په اړه", order:"غوښتنه", contact:"اړیکه",
+welcome:"AMIN MARKET ته ښه راغلاست",
+slogan:"د سافټویر، سوداګریزو سیسټمونو او ډیجیټلي حلونو مرکز",
+explore:"محصولات وګورئ", serviceTitle:"زموږ خدمتونه",
+s1:"د سافټویر جوړول", s1d:"د سوداګرۍ او زده کړې لپاره ځانګړي پروګرامونه",
+s2:"د وېب‌سایټ ډیزاین", s2d:"د وېب‌سایټونو او آنلاین سیسټمونو جوړول",
+s3:"د سوداګرۍ مدیریت", s3d:"حسابداري، پلور او د توکو مدیریت",
+s4:"تخنیکي خدمتونه", s4d:"نصب، چمتو کول او د پروګرامونو زده کړه",
+productTitle:"سافټویرونه او محصولات",
+p1:"په دري ژبه د قرآن کریم ښوونیز پروګرام",
+p2:"د سیرت النبي زده کړه", p2d:"د ماشومانو لپاره په دري او پښتو ښوونیز پروګرام",
+p3:"د دوکان مدیریت", p3d:"حسابداري، پلور، موجودي او مالي راپور",
+p4:"ځانګړي پروګرامونه", p4d:"د پېرودونکي د اړتیا سره سم پروګرام جوړول",
+aboutTitle:"د AMIN MARKET په اړه",
+aboutText:"AMIN MARKET د ډیجیټلي خدمتونو مرکز دی. زموږ موخه د زده کړې، سوداګرۍ او ورځنیو چارو لپاره د ګټورو او اسانه پروګرامونو جوړول دي.",
+orderTitle:"د غوښتنې فورمه",
+orderIntro:"د پروګرام جوړولو یا معلوماتو ترلاسه کولو لپاره خپل معلومات ولیکئ.",
+option1:"د سافټویر پېرود", option2:"د وېب‌سایټ جوړول",
+option3:"ځانګړی پروګرام جوړول", option4:"نورې غوښتنې",
+send:"غوښتنه ثبت کړئ", contactTitle:"موږ سره اړیکه",
+contactText:"د نورو معلوماتو او فرمایش لپاره له موږ سره اړیکه ونیسئ.",
+footerText:"د ښه راتلونکي لپاره هوښیار حلونه",
+name:"ستاسو نوم", phone:"د اړیکې شمېره",
+
+message:"د خپلې غوښتنې معلومات",
+mgTitle:"زموږ د مدیریت او خدمتونو پیغام",
+mgIntro:"ګرانو هېوادوالو ته سلامونه او نېکې هیلې! موږ په AMIN MARKET کې ستاسو د اسانتیاوو د پراختیا، د معیاري ډیجیټلي خدمتونو د وړاندې کولو او د ټولنې د پرمختګ لپاره ستاسو ترڅنګ ولاړ یو.",
+mgMission:"موږ باور لرو چې ټکنالوژي او هوښیارې ډیجیټلي حل‌لارې د هېواد په عصري کولو، د کاري وړتیاوو په لوړولو او د سوداګرۍ په پراختیا کې مهم رول لري. زموږ موخه ستاسو د پرمختګ او بریا لپاره د غوره اسانتیاوو برابرول دي.",
+mgServicesTitle:"زموږ خدمتونه او محصولات",
+mgServices:"د ډیټابېس او معلوماتو د مدیریت سیستمونه؛ د دولتي او خصوصي ښوونځیو، مدرسو، روزنیزو کورسونو او علمي مرکزونو لپاره تعلیمي او مدیریتي پروګرامونه؛ د حسابدارۍ او مالي چارو سیستمونه؛ د مارکیټونو، پلورنځیو او سوداګریزو مرکزونو د مدیریت پروګرامونه؛ د فابریکو او تولیدي شرکتونو مدیریتي او کنټرولي سیستمونه؛ د سرچینو، موجودۍ او امکاناتو د مدیریت سیستمونه؛ او ستاسو د اړتیا او غوښتنې مطابق ځانګړي سافټویرونه.",
+mgOfferTitle:"زموږ ځانګړی وړاندیز",
+mgOffer:"که ځانګړي پروګرام ته اړتیا لرئ، ستاسو غوښتنه به په دقت وڅېړل شي او د اړتیا مطابق به ډیزاین او جوړ شي.",
+mgAvailability:"د AMIN MARKET ټیم ستاسو د پوښتنو، مشورو او فرمایشونو د ترلاسه کولو لپاره ۲۴ ساعته چمتو دی.",
+mgClosing:"راځئ چې په ګډه د یوه ډیجیټلي، عصري او پرمختللي راتلونکي لپاره اغېزمن ګامونه پورته کړو.",
+mgSignature:"په درنښت، عزیزالله امین"
+
+},
+en: {
+home:"Home", services:"Services", products:"Software",
+about:"About Us", order:"Order", contact:"Contact",
+welcome:"Welcome to AMIN MARKET",
+slogan:"Software design, business systems and digital solutions",
+explore:"Explore Products", serviceTitle:"Our Services",
+s1:"Software Development", s1d:"Custom applications for business and education",
+s2:"Website Design", s2d:"Websites and online systems",
+s3:"Business Management", s3d:"Accounting, sales and inventory systems",
+s4:"Technical Support", s4d:"Installation, setup and user training",
+productTitle:"Software and Products",
+p1:"Holy Quran educational application in Dari",
+p2:"Prophet's Biography", p2d:"Educational app for children in Dari and Pashto",
+p3:"Shop Management", p3d:"Accounting, sales, inventory and financial reports",
+p4:"Custom Applications", p4d:"Software designed for customer needs",
+aboutTitle:"About AMIN MARKET",
+aboutText:"AMIN MARKET provides digital services. Our goal is to create useful and easy software for education, business and everyday management.",
+orderTitle:"Place an Order",
+orderIntro:"Enter your details to request software or more information.",
+option1:"Purchase Software", option2:"Website Development",
+option3:"Custom Application", option4:"Other Requests",
+send:"Submit Request", contactTitle:"Contact Us",
+contactText:"Contact us for more information and product orders.",
+footerText:"Smart solutions for a better future",
+name:"Your Name", phone:"Phone Number",
+
+message:"Describe your request",
+mgTitle:"Management Message and Our Services",
+mgIntro:"Greetings and warm wishes to our dear compatriots! At AMIN MARKET, we are committed to providing convenient digital solutions, professional services, and practical tools that contribute to the progress of our society.",
+mgMission:"We believe technology and intelligent digital solutions play an essential role in modernizing our country, improving productivity, and supporting business growth. Our mission is to help you achieve greater progress and success.",
+mgServicesTitle:"Our Products and Services",
+mgServices:"Database design and information management systems; educational and administrative software for public and private schools, religious schools, training courses, and educational institutions; accounting and financial management systems; software for managing markets, shops, and commercial businesses; management and control systems for factories and manufacturing facilities; resource and inventory management systems; and custom software developed according to your requirements and desired capacity.",
+mgOfferTitle:"Our Special Commitment to You",
+mgOffer:"If you need a customized application with specific features and capabilities, we will carefully review your requirements and develop a solution tailored to your needs.",
+mgAvailability:"The AMIN MARKET team is available 24 hours a day to answer inquiries, provide consultation, and receive your project requests.",
+mgClosing:"Let us work together to build a more digital, modern, and prosperous future.",
+mgSignature:"Respectfully, Azizullah Amin"
+
+},
+ru: {
+home:"Главная", services:"Услуги", products:"Программы",
+about:"О нас", order:"Заказ", contact:"Контакты",
+welcome:"Добро пожаловать в AMIN MARKET",
+slogan:"Разработка программ, бизнес-систем и цифровых решений",
+explore:"Наши продукты", serviceTitle:"Наши услуги",
+s1:"Разработка программ", s1d:"Приложения для бизнеса и обучения",
+s2:"Создание сайтов", s2d:"Веб-сайты и онлайн-системы",
+s3:"Управление бизнесом", s3d:"Учёт, продажи и управление товарами",
+s4:"Техническая поддержка", s4d:"Установка, настройка и обучение",
+productTitle:"Программы и продукты",
+p1:"Обучающая программа Священного Корана на дари",
+p2:"Жизнеописание Пророка", p2d:"Обучение детей на дари и пушту",
+p3:"Управление магазином", p3d:"Учёт, продажи, остатки и финансовые отчёты",
+p4:"Индивидуальные программы", p4d:"Разработка программ по запросу клиента",
+aboutTitle:"О AMIN MARKET",
+aboutText:"AMIN MARKET предоставляет цифровые услуги. Наша цель — создавать полезные и простые программы для обучения, бизнеса и повседневного управления.",
+orderTitle:"Оформить заказ",
+orderIntro:"Введите свои данные для заказа программы или получения информации.",
+option1:"Покупка программы", option2:"Создание сайта",
+option3:"Индивидуальная программа", option4:"Другие запросы",
+send:"Отправить заявку", contactTitle:"Свяжитесь с нами",
+contactText:"Свяжитесь с нами для получения информации и заказа продуктов.",
+footerText:"Умные решения для лучшего будущего",
+name:"Ваше имя", phone:"Номер телефона",
+
+message:"Описание вашего запроса",
+mgTitle:"Обращение руководства и наши услуги",
+mgIntro:"Приветствуем и сердечно приветствуем наших дорогих соотечественников! AMIN MARKET стремится предоставлять удобные цифровые решения, качественные услуги и современные технологии, способствующие развитию нашего общества.",
+mgMission:"Мы убеждены, что технологии и интеллектуальные цифровые решения играют важную роль в модернизации страны, повышении производительности и развитии предпринимательства. Наша цель — содействовать вашему прогрессу и успеху.",
+mgServicesTitle:"Наши продукты и услуги",
+mgServices:"Разработка баз данных и систем управления информацией; образовательные и административные программы для государственных и частных школ, медресе, учебных курсов и образовательных центров; системы бухгалтерского и финансового учёта; программы управления рынками, магазинами и коммерческими предприятиями; системы управления и контроля для заводов и производственных предприятий; системы управления ресурсами и запасами; разработка индивидуального программного обеспечения согласно вашим требованиям и необходимым возможностям.",
+mgOfferTitle:"Наше особое предложение",
+mgOffer:"Если вам необходима специальная программа с определёнными функциями и возможностями, мы внимательно рассмотрим ваши требования и разработаем решение в соответствии с вашими потребностями.",
+mgAvailability:"Команда AMIN MARKET готова 24 часа в сутки принимать ваши обращения, предоставлять консультации и заявки на разработку программного обеспечения.",
+mgClosing:"Давайте вместе сделаем уверенные шаги к цифровому, современному и процветающему будущему!",
+mgSignature:"С уважением, Азизулла Амин"
+
+}
+};
+
+function changeLang(lang) {
+    const t = translations[lang];
+    if (!t) return;
+
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === "fa" || lang === "ps") ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-i]").forEach(el => {
+        const key = el.getAttribute("data-i");
+        if (Object.prototype.hasOwnProperty.call(t, key) && typeof t[key] === "string") {
+            el.textContent = t[key];
+        }
+    });
+
+    const nameField = document.getElementById("customerName");
+    const phoneField = document.getElementById("customerPhone");
+    const messageField = document.getElementById("customerMessage");
+
+    if (nameField && t.name) nameField.placeholder = t.name;
+    if (phoneField && t.phone) phoneField.placeholder = t.phone;
+    if (messageField && t.message) messageField.placeholder = t.message;
+
+    document.querySelectorAll(".languages button").forEach(btn => {
+        btn.classList.remove("active");
+        const label = btn.textContent.trim();
+        if (
+            (lang === "fa" && label === "دری") ||
+            (lang === "ps" && label === "پښتو") ||
+            (lang === "en" && label === "English") ||
+            (lang === "ru" && label === "Русский")
+        ) btn.classList.add("active");
+    });
+}
+
+// نمایش زبان دری؛ خطای زبان نباید مانع نمایش سایت شود
+try {
+    changeLang("fa");
+} catch (error) {
+    console.error("Language initialization error:", error);
+}
+
+// خطای فرم نباید مانع نمایش صفحه شود
+const orderForm = document.getElementById("orderForm");
+if (orderForm) orderForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const service = document.getElementById("serviceType");
+    const details = document.getElementById("customerMessage").value.trim();
+    const website = document.getElementById("website").value;
+
+    if (website) return;
+
+    const text = [
+        "درخواست جدید از وب‌سایت AMIN MARKET",
+        "نام: " + name,
+        "شماره تماس: " + phone,
+        "نوع درخواست: " + service.options[service.selectedIndex].text,
+        "توضیحات: " + details
+    ].join("
+");
+
+    document.getElementById("formMessage").textContent =
+        "در حال بازکردن واتساپ...";
+
+    window.open(
+        "https://wa.me/93794086468?text=" + encodeURIComponent(text),
+        "_blank"
+    );
+});
+
+</script>
 </body>
 </html>
