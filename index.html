@@ -593,10 +593,16 @@ function changeLang(lang) {
     });
 }
 
-// نمایش زبان دری هنگام بازشدن اولیه سایت
-changeLang("fa");
+// نمایش زبان دری؛ خطای زبان نباید مانع نمایش سایت شود
+try {
+    changeLang("fa");
+} catch (error) {
+    console.error("Language initialization error:", error);
+}
 
-document.getElementById("orderForm").addEventListener("submit", function(event) {
+// خطای فرم نباید مانع نمایش صفحه شود
+const orderForm = document.getElementById("orderForm");
+if (orderForm) orderForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const name = document.getElementById("customerName").value.trim();
