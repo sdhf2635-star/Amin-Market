@@ -1,0 +1,911 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07182e">
+<title>AMIN MARKET | Digital Solutions</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --navy: #07182e;
+    --navy2: #102b4c;
+    --gold: #e5b943;
+    --white: #ffffff;
+    --light: #f3f6fa;
+    --text: #26364a;
+}
+
+body {
+    font-family: Tahoma, Arial, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.8;
+}
+
+header {
+    background: linear-gradient(135deg, #07182e, #173d65);
+    color: white;
+    padding: 18px 5%;
+    border-bottom: 3px solid var(--gold);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
+    position: relative;
+    z-index: 10;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--gold);
+}
+
+.logo span {
+    color: white;
+}
+
+.languages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.languages button {
+    background: transparent;
+    color: white;
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    padding: 7px 12px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.languages button.active,
+.languages button:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #34465c;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 7px 10px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--navy);
+    background: var(--gold);
+    transform: translateY(-2px);
+}
+.hero {
+    background:
+        radial-gradient(circle at top, #244d78 0%, transparent 55%),
+        linear-gradient(135deg, #07182e, #173d65, #0b1424);
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+    border-bottom: 2px solid var(--gold);
+}
+
+.hero-badge {
+    display: inline-block;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+    border-radius: 30px;
+    padding: 7px 20px;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.hero h1 {
+    color: var(--gold);
+    font-size: 40px;
+    margin-bottom: 18px;
+    text-shadow: 0 3px 12px rgba(0,0,0,0.4);
+}
+
+.hero p {
+    max-width: 750px;
+    margin: 0 auto 28px;
+    font-size: 18px;
+    line-height: 2;
+}
+}
+.main-button,
+.secondary-button {
+    display: inline-block;
+    padding: 13px 28px;
+    margin: 10px 6px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.main-button {
+    background: var(--gold);
+    color: var(--navy);
+    border: 2px solid var(--gold);
+}
+
+.secondary-button {
+    background: transparent;
+    color: white;
+    border: 2px solid var(--gold);
+}
+
+.main-button:hover,
+.secondary-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0,0,0,0.3);
+}
+section {
+    padding: 55px 6%;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--navy);
+    font-size: 27px;
+    margin-bottom: 30px;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 3px;
+    background: var(--gold);
+    margin: 10px auto;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+.card {
+    background: linear-gradient(145deg, #ffffff, #f3f6fa);
+    padding: 28px 22px;
+    border-radius: 16px;
+    border: 1px solid #e0e6ee;
+    border-bottom: 4px solid var(--gold);
+    box-shadow: 0 6px 20px rgba(7, 24, 46, 0.08);
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(7, 24, 46, 0.15);
+}
+
+.card p {
+    color: #536174;
+    line-height: 1.9;
+}
+.card .symbol {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    margin-bottom: 16px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #fff1c9, #f7d77d);
+    font-size: 38px;
+    box-shadow: 0 4px 12px rgba(214, 170, 69, 0.18);
+}
+
+.card h3 {
+    color: var(--navy);
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+  .product-price {
+    display: block !important;
+    visibility: visible !important;
+    color: #b8860b !important;
+    font-weight: bold;
+    font-size: 17px;
+    margin: 18px 0;
+    padding: 10px;
+    background: #fff4d6;
+    border-radius: 8px;
+    .product-image {
+    display: block;
+    width: 130px !important;
+    max-width: 130px !important;
+    height: auto;
+    max-height: 130px;
+    object-fit: contain;
+    margin: 10px auto;
+    border-radius: 12px;
+    border: 1px solid #e0e6ee;
+    background: #ffffff;
+  }
+}
+
+.product-button {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--gold);
+    padding: 11px 22px;
+    border: 2px solid var(--gold);
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.product-button:hover {.details-button {
+    display: inline-block;
+    background: #fff4d6;
+    color: #173d65;
+    padding: 11px 22px;
+    margin: 8px 3px;
+    border: 2px solid #d6aa45;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.details-button:hover {
+    background: #d6aa45;
+    color: #07182e;
+    transform: translateY(-3px);
+  }
+    background: var(--gold);
+    color: var(--navy);
+    transform: translateY(-3px);
+  }
+.about {
+    background: linear-gradient(135deg, #f4f7fb, #ffffff);
+    text-align: center;
+    padding: 65px 20px;
+    border-top: 1px solid #e0e6ee;
+    border-bottom: 1px solid #e0e6ee;
+}
+
+.about p {
+    max-width: 850px;
+    margin: 20px auto 0;
+    color: #536174;
+    font-size: 16px;
+    line-height: 2.2;
+}
+
+.order {
+    background: linear-gradient(135deg, #e9eef5, #f7f9fc);
+    padding: 65px 20px;
+}
+
+.order-box {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    border: 1px solid #e0e6ee;
+    border-top: 5px solid var(--gold);
+    box-shadow: 0 10px 30px rgba(7, 24, 46, 0.10);
+}
+
+input, select, textarea {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 14px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 15px;
+    background: #f9fbfd;
+    color: #172b45;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--gold);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(229, 185, 67, 0.15);
+}
+
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.submit {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid var(--gold);
+    border-radius: 9px;
+    background: var(--navy);
+    color: var(--gold);
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit:hover {
+    background: var(--gold);
+    color: var(--navy);
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(0,0,0,0.18);
+}
+
+footer {
+    background: linear-gradient(135deg, #07182e, #173d65);
+    color: #e8edf5;
+    text-align: center;
+    padding: 35px 15px;
+    border-top: 4px solid var(--gold);
+    box-shadow: 0 -4px 18px rgba(7, 24, 46, 0.12);
+    line-height: 2;
+}
+
+footer strong {
+    color: var(--gold);
+    font-size: 17px;
+}
+
+@media(max-width:600px) {
+    .top {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .hero {
+        padding: 65px 15px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .hero-badge {
+        font-size: 12px;
+        padding: 6px 14px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .main-button,
+    .secondary-button {
+        width: 90%;
+        max-width: 280px;
+        text-align: center;
+        margin: 7px 0;
+    }
+
+    nav {
+        justify-content: center;
+        gap: 13px;
+    }
+
+    section {
+        padding: 40px 5%;
+    }
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="top">
+        <div class="logo">AMIN <span>MARKET</span></div>
+
+        <div class="languages">
+            <button class="active" onclick="changeLang('fa')">دری</button>
+            <button onclick="changeLang('ps')">پښتو</button>
+            <button onclick="changeLang('en')">English</button>
+            <button onclick="changeLang('ru')">Русский</button>
+        </div>
+    </div>
+
+    <nav>
+        <a href="#home" data-i="home">خانه</a>
+        <a href="#services" data-i="services">خدمات</a>
+        <a href="#products" data-i="products">نرم‌افزارها</a>
+        <a href="#about" data-i="about">درباره ما</a>
+        <a href="#order" data-i="order">سفارش</a>
+        <a href="#contact" data-i="contact">تماس</a>
+    </nav><div style="display:flex !important; justify-content:center; gap:10px; flex-wrap:wrap; padding:15px; background:#07182e;">
+<button onclick="changeLang('fa')" style="background:#e5b943;color:#07182e;padding:10px 18px;border:2px solid white;border-radius:7px;">دری</button>
+<button onclick="changeLang('ps')" style="background:#e5b943;color:#07182e;padding:10px 18px;border:2px solid white;border-radius:7px;">پښتو</button>
+<button onclick="changeLang('en')" style="background:#e5b943;color:#07182e;padding:10px 18px;border:2px solid white;border-radius:7px;">English</button>
+<button onclick="changeLang('ru')" style="background:#e5b943;color:#07182e;padding:10px 18px;border:2px solid white;border-radius:7px;">Русский</button>
+</div>
+</header>
+
+<div class="hero" id="home">
+    <span class="hero-badge" data-i="heroBadge">راه‌حل‌های هوشمند برای آیندهٔ دیجیتال</span>
+
+    <h1 data-i="welcome">به AMIN MARKET خوش آمدید</h1>
+
+    <p data-i="slogan">
+        مرکز تخصصی طراحی نرم‌افزار، سیستم‌های تجارتی و راه‌حل‌های دیجیتالی
+    </p>
+
+    <div class="hero-buttons">
+        <a href="#products" class="main-button" data-i="explore">مشاهده محصولات</a>
+        <a href="#contact" class="secondary-button" data-i="contactUs">تماس با ما</a>
+    </div>
+</div>
+
+<section id="services">
+    <h2 class="section-title" data-i="serviceTitle">خدمات ما</h2>
+
+    <div class="grid">
+        <div class="card">
+            <div class="symbol">💻</div>
+            <h3 data-i="s1">ساخت نرم‌افزار</h3>
+            <p data-i="s1d">طراحی برنامه‌های اختصاصی برای تجارت و آموزش</p>
+        </div>
+
+        <div class="card">
+            <div class="symbol">🌐</div>
+            <h3 data-i="s2">طراحی وب‌سایت</h3>
+            <p data-i="s2d">ساخت وب‌سایت و سیستم‌های آنلاین</p>
+        </div>
+
+        <div class="card">
+            <div class="symbol">📊</div>
+            <h3 data-i="s3">مدیریت تجارت</h3>
+            <p data-i="s3d">سیستم حسابداری، فروش و مدیریت اجناس</p>
+        </div>
+
+        <div class="card">
+            <div class="symbol">🛠️</div>
+            <h3 data-i="s4">خدمات تخنیکی</h3>
+            <p data-i="s4d">نصب، راه‌اندازی و آموزش استفاده از برنامه‌ها</p>
+        </div>
+    </div>
+</section>
+
+<section id="products">
+    <h2 class="section-title" data-i="productTitle">نرم‌افزارها و محصولات</h2>
+
+    <div class="grid"><div class="card product-card">
+    <div class="symbol">📖</div>
+      <img src="images/noor-quran.png" alt="نرم‌افزار نور قرآن" class="product-image" style="width:130px !important; max-width:130px !important; height:auto !important; display:block; margin:10px auto;">
+    <h3>نور قرآن</h3>
+    <p data-i="p1">برنامه آموزشی قرآن کریم به زبان دری</p>
+
+    <div class="product-price">
+        قیمت: پس از درخواست
+    </div>
+
+    <a href="#order" class="product-button">
+        سفارش محصول
+        </a>
+
+    <a href="#details-quran" class="details-button">
+        مشاهده جزئیات
+    </a>
+</div>
+
+        <div class="card">
+            <div class="card product-card">
+    <div class="symbol">🕌</div>
+              <img src="images/seerah.png" alt="آموزش سیرت‌النبی" class="product-image" style="width:130px !important; max-width:130px !important; height:auto !important; display:block; margin:10px auto;">
+    <h3 data-i="p2">آموزش سیرت النبی</h3>
+    <p data-i="p2d">برنامه آموزشی کودکان به زبان دری و پشتو</p>
+
+    <div class="product-price">
+        قیمت: پس از درخواست
+    </div><a href="#details-seerah" class="details-button">
+    مشاهده جزئیات
+</a>
+    <a href="#order" class="product-button">
+        سفارش محصول
+    </a>
+</div>
+
+        <div class="card product-card">
+    <div class="symbol">🧮</div>
+          <img src="images/store-management.png" alt="نرم‌افزار مدیریت فروشگاه" class="product-image" style="width:130px !important; max-width:130px !important; height:auto !important; display:block; margin:10px auto;">
+    <h3 data-i="p3">مدیریت فروشگاه</h3>
+    <p data-i="p3d">حسابداری، فروش، موجودی و گزارش مالی</p>
+
+    <div class="product-price">
+        قیمت: پس از درخواست
+    </div>
+
+    <a href="#order" class="product-button">
+        سفارش محصول
+    </a>
+
+    <a href="#details-shop" class="details-button">
+        مشاهده جزئیات
+    </a>
+</div>
+
+        <div class="card product-card">
+    <div class="symbol">📱</div>
+          <img src="images/custom-apps.png" alt="برنامه‌های اختصاصی" class="product-image" style="width:130px !important; max-width:130px !important; height:auto !important; display:block; margin:10px auto;">
+    <h3 data-i="p4">برنامه‌های اختصاصی</h3>
+    <p data-i="p4d">طراحی برنامه مطابق نیاز مشتری</p>
+
+    <div class="product-price">
+        قیمت: پس از درخواست
+    </div>
+
+    <a href="#order" class="product-button">
+    سفارش محصول
+</a>
+
+<a href="#details-custom" class="details-button">
+    مشاهده جزئیات
+</a>
+</div>
+    </div>
+</section>
+<section id="details-quran" class="about">
+    <h2 class="section-title">معرفی نرم‌افزار نور قرآن</h2>
+
+    <p>
+        نرم‌افزار نور قرآن یک برنامه آموزشی قرآن کریم
+        به زبان دری است که با هدف آسان‌سازی یادگیری
+        و آموزش قرآن برای خانواده‌ها و کودکان طراحی شده است.
+    </p>
+
+    <p>
+        برای دریافت معلومات بیشتر و سفارش این نرم‌افزار،
+        لطفاً از بخش سفارش محصولات استفاده کنید.
+    </p>
+
+    <a href="#order" class="product-button">
+        سفارش نور قرآن
+    </a>
+</section><section id="details-seerah" class="about">
+    <h2 class="section-title">معرفی آموزش سیرت‌النبی</h2>
+
+    <p>
+        برنامه آموزش سیرت‌النبی با هدف آشنایی کودکان
+        با زندگی، اخلاق، رفتار و آموزه‌های پیامبر اسلام
+        طراحی شده است.
+    </p>
+
+    <p>
+        این برنامه آموزشی به زبان‌های دری و پشتو
+        برای استفاده خانواده‌ها و کودکان در نظر گرفته شده است.
+    </p>
+
+    <a href="#order" class="product-button">
+        سفارش آموزش سیرت‌النبی
+    </a>
+</section><section id="details-shop" class="about">
+    <h2 class="section-title">معرفی نرم‌افزار مدیریت فروشگاه</h2>
+
+    <p>
+        نرم‌افزار مدیریت فروشگاه برای تنظیم و مدیریت
+        فعالیت‌های تجارتی طراحی شده است.
+    </p>
+
+    <p>
+        امکانات برنامه شامل ثبت کالا، مدیریت موجودی،
+        ثبت فروش و خرید، حسابداری و تهیه گزارش‌های مالی است.
+    </p>
+
+    <p>
+        هدف این برنامه ساده‌سازی امور روزمره فروشگاه
+        و کمک به مدیریت بهتر تجارت است.
+    </p>
+
+    <a href="#order" class="product-button">
+        سفارش نرم‌افزار مدیریت فروشگاه
+    </a>
+</section><section id="details-custom" class="about">
+    <h2 class="section-title">معرفی برنامه‌های اختصاصی</h2>
+
+    <p>
+        ما مطابق نیاز مشتریان، نرم‌افزارهای اختصاصی
+        برای تجارت، آموزش و مدیریت طراحی می‌کنیم.
+    </p>
+
+    <p>
+        طراحی برنامه‌های اندروید، سیستم‌های کامپیوتری،
+        نرم‌افزارهای حسابداری و سیستم‌های آنلاین
+        از جمله خدمات ما است.
+    </p>
+
+    <p>
+        امکانات، زبان، طراحی و قابلیت‌های هر برنامه
+        مطابق درخواست و نیاز مشتری تنظیم می‌شود.
+    </p>
+
+    <a href="#order" class="product-button">
+        سفارش برنامه اختصاصی
+    </a>
+</section>
+<section class="about" id="about">
+    <h2 class="section-title" data-i="aboutTitle">درباره AMIN MARKET</h2>
+    <p data-i="aboutText">
+        AMIN MARKET یک مرکز ارائه خدمات دیجیتالی است.
+        هدف ما ساخت نرم‌افزارهای مفید، آسان و کاربردی
+        برای آموزش، تجارت و مدیریت فعالیت‌های روزمره است.
+    </p>
+</section>
+
+<section class="order" id="order">
+    <h2 class="section-title" data-i="orderTitle">درخواست سفارش</h2>
+
+    <div class="order-box">
+        <p data-i="orderIntro">
+            برای درخواست ساخت نرم‌افزار یا دریافت معلومات، مشخصات خود را وارد کنید.
+        </p>
+
+        <form id="orderForm">
+            <input type="text" id="customerName"
+            placeholder="نام شما" required>
+
+            <input type="tel" id="customerPhone"
+            placeholder="شماره تماس" required>
+
+            <div style="position:absolute;left:-10000px" aria-hidden="true">
+                <label for="website">این بخش را خالی بگذارید</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+            </div>
+
+            <select id="serviceType">
+                <option value="software" data-i="option1">خرید نرم‌افزار</option>
+                <option value="website" data-i="option2">ساخت وب‌سایت</option>
+                <option value="custom" data-i="option3">ساخت برنامه اختصاصی</option>
+                <option value="other" data-i="option4">سایر درخواست‌ها</option>
+            </select>
+
+            <textarea id="customerMessage"
+            placeholder="توضیحات درخواست شما"></textarea>
+
+            <button class="submit" type="submit" data-i="send">
+                ثبت درخواست
+            </button>
+        </form>
+
+        <p id="formMessage" style="margin-top:12px;color:#9a6b00"></p>
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="section-title" data-i="contactTitle">تماس با ما</h2>
+    <div class="card">
+        <div class="symbol">📩</div>
+        <h3>AMIN MARKET</h3>
+        <p data-i="contactText">
+            برای معلومات بیشتر و سفارش محصولات با ما در تماس شوید.
+        </p>
+        <p>واتساپ:
+            <a href="https://wa.me/93794086468" target="_blank" rel="noopener">+93 794 086 468</a>
+        </p>
+        <p>ایمیل:
+            <a href="mailto:sdhf2635@gmail.com">sdhf2635@gmail.com</a>
+        </p>
+    </div>
+</section>
+
+<footer>
+    <p><strong>AMIN MARKET</strong></p>
+    <p data-i="footerText">راه‌حل‌های هوشمند برای آینده بهتر</p>
+    <p>© 2026 AMIN MARKET</p>
+</footer>
+
+<script>
+const translations = {
+fa: {
+home:"خانه", services:"خدمات", products:"نرم‌افزارها",
+about:"درباره ما", order:"سفارش", contact:"تماس",
+welcome:"به AMIN MARKET خوش آمدید",
+slogan:"مرکز طراحی نرم‌افزار، سیستم‌های تجارتی و راه‌حل‌های دیجیتالی",
+explore:"مشاهده محصولات", serviceTitle:"خدمات ما",
+s1:"ساخت نرم‌افزار", s1d:"طراحی برنامه‌های اختصاصی برای تجارت و آموزش",
+s2:"طراحی وب‌سایت", s2d:"ساخت وب‌سایت و سیستم‌های آنلاین",
+s3:"مدیریت تجارت", s3d:"سیستم حسابداری، فروش و مدیریت اجناس",
+s4:"خدمات تخنیکی", s4d:"نصب، راه‌اندازی و آموزش استفاده از برنامه‌ها",
+productTitle:"نرم‌افزارها و محصولات",
+p1:"برنامه آموزشی قرآن کریم به زبان دری",
+p2:"آموزش سیرت النبی", p2d:"برنامه آموزشی کودکان به زبان دری و پشتو",
+p3:"مدیریت فروشگاه", p3d:"حسابداری، فروش، موجودی و گزارش مالی",
+p4:"برنامه‌های اختصاصی", p4d:"طراحی برنامه مطابق نیاز مشتری",
+aboutTitle:"درباره AMIN MARKET",
+aboutText:"AMIN MARKET یک مرکز ارائه خدمات دیجیتالی است. هدف ما ساخت نرم‌افزارهای مفید، آسان و کاربردی برای آموزش، تجارت و مدیریت فعالیت‌های روزمره است.",
+orderTitle:"درخواست سفارش",
+orderIntro:"برای درخواست ساخت نرم‌افزار یا دریافت معلومات، مشخصات خود را وارد کنید.",
+option1:"خرید نرم‌افزار", option2:"ساخت وب‌سایت",
+option3:"ساخت برنامه اختصاصی", option4:"سایر درخواست‌ها",
+send:"ثبت درخواست", contactTitle:"تماس با ما",
+contactText:"برای معلومات بیشتر و سفارش محصولات با ما در تماس شوید.",
+footerText:"راه‌حل‌های هوشمند برای آینده بهتر",
+name:"نام شما", phone:"شماره تماس",
+message:"توضیحات درخواست شما"
+},
+ps: {
+home:"کور", services:"خدمتونه", products:"سافټویرونه",
+about:"زموږ په اړه", order:"غوښتنه", contact:"اړیکه",
+welcome:"AMIN MARKET ته ښه راغلاست",
+slogan:"د سافټویر، سوداګریزو سیسټمونو او ډیجیټلي حلونو مرکز",
+explore:"محصولات وګورئ", serviceTitle:"زموږ خدمتونه",
+s1:"د سافټویر جوړول", s1d:"د سوداګرۍ او زده کړې لپاره ځانګړي پروګرامونه",
+s2:"د وېب‌سایټ ډیزاین", s2d:"د وېب‌سایټونو او آنلاین سیسټمونو جوړول",
+s3:"د سوداګرۍ مدیریت", s3d:"حسابداري، پلور او د توکو مدیریت",
+s4:"تخنیکي خدمتونه", s4d:"نصب، چمتو کول او د پروګرامونو زده کړه",
+productTitle:"سافټویرونه او محصولات",
+p1:"په دري ژبه د قرآن کریم ښوونیز پروګرام",
+p2:"د سیرت النبي زده کړه", p2d:"د ماشومانو لپاره په دري او پښتو ښوونیز پروګرام",
+p3:"د دوکان مدیریت", p3d:"حسابداري، پلور، موجودي او مالي راپور",
+p4:"ځانګړي پروګرامونه", p4d:"د پېرودونکي د اړتیا سره سم پروګرام جوړول",
+aboutTitle:"د AMIN MARKET په اړه",
+aboutText:"AMIN MARKET د ډیجیټلي خدمتونو مرکز دی. زموږ موخه د زده کړې، سوداګرۍ او ورځنیو چارو لپاره د ګټورو او اسانه پروګرامونو جوړول دي.",
+orderTitle:"د غوښتنې فورمه",
+orderIntro:"د پروګرام جوړولو یا معلوماتو ترلاسه کولو لپاره خپل معلومات ولیکئ.",
+option1:"د سافټویر پېرود", option2:"د وېب‌سایټ جوړول",
+option3:"ځانګړی پروګرام جوړول", option4:"نورې غوښتنې",
+send:"غوښتنه ثبت کړئ", contactTitle:"موږ سره اړیکه",
+contactText:"د نورو معلوماتو او فرمایش لپاره له موږ سره اړیکه ونیسئ.",
+footerText:"د ښه راتلونکي لپاره هوښیار حلونه",
+name:"ستاسو نوم", phone:"د اړیکې شمېره",
+message:"د خپلې غوښتنې معلومات"
+},
+en: {
+home:"Home", services:"Services", products:"Software",
+about:"About Us", order:"Order", contact:"Contact",
+welcome:"Welcome to AMIN MARKET",
+slogan:"Software design, business systems and digital solutions",
+explore:"Explore Products", serviceTitle:"Our Services",
+s1:"Software Development", s1d:"Custom applications for business and education",
+s2:"Website Design", s2d:"Websites and online systems",
+s3:"Business Management", s3d:"Accounting, sales and inventory systems",
+s4:"Technical Support", s4d:"Installation, setup and user training",
+productTitle:"Software and Products",
+p1:"Holy Quran educational application in Dari",
+p2:"Prophet's Biography", p2d:"Educational app for children in Dari and Pashto",
+p3:"Shop Management", p3d:"Accounting, sales, inventory and financial reports",
+p4:"Custom Applications", p4d:"Software designed for customer needs",
+aboutTitle:"About AMIN MARKET",
+aboutText:"AMIN MARKET provides digital services. Our goal is to create useful and easy software for education, business and everyday management.",
+orderTitle:"Place an Order",
+orderIntro:"Enter your details to request software or more information.",
+option1:"Purchase Software", option2:"Website Development",
+option3:"Custom Application", option4:"Other Requests",
+send:"Submit Request", contactTitle:"Contact Us",
+contactText:"Contact us for more information and product orders.",
+footerText:"Smart solutions for a better future",
+name:"Your Name", phone:"Phone Number",
+message:"Describe your request"
+},
+ru: {
+home:"Главная", services:"Услуги", products:"Программы",
+about:"О нас", order:"Заказ", contact:"Контакты",
+welcome:"Добро пожаловать в AMIN MARKET",
+slogan:"Разработка программ, бизнес-систем и цифровых решений",
+explore:"Наши продукты", serviceTitle:"Наши услуги",
+s1:"Разработка программ", s1d:"Приложения для бизнеса и обучения",
+s2:"Создание сайтов", s2d:"Веб-сайты и онлайн-системы",
+s3:"Управление бизнесом", s3d:"Учёт, продажи и управление товарами",
+s4:"Техническая поддержка", s4d:"Установка, настройка и обучение",
+productTitle:"Программы и продукты",
+p1:"Обучающая программа Священного Корана на дари",
+p2:"Жизнеописание Пророка", p2d:"Обучение детей на дари и пушту",
+p3:"Управление магазином", p3d:"Учёт, продажи, остатки и финансовые отчёты",
+p4:"Индивидуальные программы", p4d:"Разработка программ по запросу клиента",
+aboutTitle:"О AMIN MARKET",
+aboutText:"AMIN MARKET предоставляет цифровые услуги. Наша цель — создавать полезные и простые программы для обучения, бизнеса и повседневного управления.",
+orderTitle:"Оформить заказ",
+orderIntro:"Введите свои данные для заказа программы или получения информации.",
+option1:"Покупка программы", option2:"Создание сайта",
+option3:"Индивидуальная программа", option4:"Другие запросы",
+send:"Отправить заявку", contactTitle:"Свяжитесь с нами",
+contactText:"Свяжитесь с нами для получения информации и заказа продуктов.",
+footerText:"Умные решения для лучшего будущего",
+name:"Ваше имя", phone:"Номер телефона",
+message:"Описание вашего запроса"
+}
+};
+
+function changeLang(lang) {
+    const t = translations[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "fa" || lang === "ps" ? "rtl" : "ltr";
+
+    document.querySelectorAll("[data-i]").forEach(el => {
+        const key = el.getAttribute("data-i");
+        if (t[key]) el.textContent = t[key];
+    });
+
+    document.getElementById("customerName").placeholder = t.name;
+    document.getElementById("customerPhone").placeholder = t.phone;
+    document.getElementById("customerMessage").placeholder = t.message;
+
+    document.querySelectorAll(".languages button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+    document.querySelectorAll(".languages button").forEach(btn => {
+        if (
+            (lang === "fa" && btn.textContent === "دری") ||
+            (lang === "ps" && btn.textContent === "پښتو") ||
+            (lang === "en" && btn.textContent === "English") ||
+            (lang === "ru" && btn.textContent === "Русский")
+        ) btn.classList.add("active");
+    });
+}
+
+  
+document.getElementById("orderForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("customerName").value.trim();
+    const phone = document.getElementById("customerPhone").value.trim();
+    const service = document.getElementById("serviceType");
+    const details = document.getElementById("customerMessage").value.trim();
+    const website = document.getElementById("website").value;
+
+    if (website) return;
+
+    const text = [
+        "درخواست جدید از وب‌سایت AMIN MARKET",
+        "نام: " + name,
+        "شماره تماس: " + phone,
+        "نوع درخواست: " + service.options[service.selectedIndex].text,
+        "توضیحات: " + details
+    ].join("\n");
+
+    document.getElementById("formMessage").textContent =
+        "در حال بازکردن واتساپ...";
+
+    window.open(
+        "https://wa.me/93794086468?text=" + encodeURIComponent(text),
+        "_blank"
+    );
+});
+
+</script>
+
+</body>
+</html>
