@@ -81,10 +81,10 @@ footer strong{color:#f1c75b}
         <div class="logo">AMIN <span>MARKET</span></div>
 
         <div class="languages">
-            <button class="active" onclick="changeLang('fa')">دری</button>
-            <button onclick="changeLang('ps')">پښتو</button>
-            <button onclick="changeLang('en')">English</button>
-            <button onclick="changeLang('ru')">Русский</button>
+            <button data-lang="fa" class="active" onclick="changeLang('fa')">دری</button>
+            <button data-lang="ps" onclick="changeLang('ps')">پښتو</button>
+            <button data-lang="en" onclick="changeLang('en')">English</button>
+            <button data-lang="ru" onclick="changeLang('ru')">Русский</button>
         </div>
     </div>
 
@@ -96,10 +96,10 @@ footer strong{color:#f1c75b}
         <a href="#order" data-i="order">سفارش</a>
         <a href="#contact" data-i="contact">تماس</a>
     </nav><div style="display:flex !important; justify-content:center; gap:10px; flex-wrap:wrap; padding:15px; background:#07182e;">
-<button onclick="changeLang('fa')" style="background:#e5b943;color:#07182e;padding:10px 18px;border:2px solid white;border-radius:7px;">دری</button>
-<button onclick="changeLang('ps')" style="background:#e5b943;color:#07182e;padding:10px 18px;border:2px solid white;border-radius:7px;">پښتو</button>
-<button onclick="changeLang('en')" style="background:#e5b943;color:#07182e;padding:10px 18px;border:2px solid white;border-radius:7px;">English</button>
-<button onclick="changeLang('ru')" style="background:#e5b943;color:#07182e;padding:10px 18px;border:2px solid white;border-radius:7px;">Русский</button>
+<button data-lang="fa" onclick="changeLang('fa')" style="background:#e5b943;color:#07182e;padding:10px 18px;border:2px solid white;border-radius:7px;">دری</button>
+<button data-lang="ps" onclick="changeLang('ps')" style="background:#e5b943;color:#07182e;padding:10px 18px;border:2px solid white;border-radius:7px;">پښتو</button>
+<button data-lang="en" onclick="changeLang('en')" style="background:#e5b943;color:#07182e;padding:10px 18px;border:2px solid white;border-radius:7px;">English</button>
+<button data-lang="ru" onclick="changeLang('ru')" style="background:#e5b943;color:#07182e;padding:10px 18px;border:2px solid white;border-radius:7px;">Русский</button>
 </div>
 </header>
 
@@ -355,5 +355,58 @@ footer strong{color:#f1c75b}
 <!-- JavaScript temporarily isolated for white-screen repair -->
 
 <!-- JavaScript temporarily disabled to restore page display -->
+
+<script>
+(function(){
+"use strict";
+const translations={"fa": {"home": "خانه", "services": "خدمات", "products": "نرم‌افزارها", "about": "درباره ما", "order": "سفارش", "contact": "تماس", "welcome": "به AMIN MARKET خوش آمدید", "submit": "ثبت سفارش", "name": "نام شما", "phone": "شماره تماس", "message": "توضیحات سفارش"}, "ps": {"home": "کور", "services": "خدمتونه", "products": "سافټویرونه", "about": "زموږ په اړه", "order": "امر", "contact": "اړیکه", "welcome": "AMIN MARKET ته ښه راغلاست", "submit": "امر ثبتول", "name": "ستاسو نوم", "phone": "د اړیکې شمېره", "message": "د امر معلومات"}, "en": {"home": "Home", "services": "Services", "products": "Software", "about": "About us", "order": "Order", "contact": "Contact", "welcome": "Welcome to AMIN MARKET", "submit": "Submit order", "name": "Your name", "phone": "Phone number", "message": "Order details"}, "ru": {"home": "Главная", "services": "Услуги", "products": "Программы", "about": "О нас", "order": "Заказ", "contact": "Контакты", "welcome": "Добро пожаловать в AMIN MARKET", "submit": "Отправить заказ", "name": "Ваше имя", "phone": "Номер телефона", "message": "Описание заказа"}};
+window.changeLang=function(lang){
+ if(!translations[lang]) return;
+ document.documentElement.lang=lang;
+ document.documentElement.dir=(lang==="fa"||lang==="ps")?"rtl":"ltr";
+ document.querySelectorAll("[data-i]").forEach(function(el){
+  const key=el.getAttribute("data-i");
+  if(translations[lang][key]!==undefined) el.textContent=translations[lang][key];
+ });
+ document.querySelectorAll("[data-placeholder]").forEach(function(el){
+  const key=el.getAttribute("data-placeholder");
+  if(translations[lang][key]!==undefined) el.placeholder=translations[lang][key];
+ });
+ try{localStorage.setItem("amin-market-language",lang)}catch(e){}
+};
+document.addEventListener("DOMContentLoaded",function(){
+ let lang="fa";
+ try{lang=localStorage.getItem("amin-market-language")||"fa"}catch(e){}
+ window.changeLang(lang);
+ document.querySelectorAll("[data-lang]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+   window.changeLang(btn.getAttribute("data-lang"));
+  });
+ });
+ const form=document.getElementById("orderForm");
+ if(form){
+  form.addEventListener("submit",function(e){
+   e.preventDefault();
+   const name=document.getElementById("customerName").value.trim();
+   const phone=document.getElementById("customerPhone").value.trim();
+   const service=document.getElementById("serviceType").value;
+   const message=document.getElementById("customerMessage").value.trim();
+   const output=document.getElementById("formMessage");
+   if(!name||!phone||!service){
+    output.textContent="لطفاً نام، شماره تماس و نوع خدمات را تکمیل کنید.";
+    return;
+   }
+   const text="سفارش جدید AMIN MARKET%0Aنام: "+encodeURIComponent(name)+
+    "%0Aشماره: "+encodeURIComponent(phone)+
+    "%0Aخدمت: "+encodeURIComponent(service)+
+    "%0Aتوضیحات: "+encodeURIComponent(message);
+   output.textContent="در حال انتقال به واتساپ...";
+   window.open("https://wa.me/93794086468?text="+text,"_blank");
+  });
+ }
+});
+})();
+</script>
+
 </body>
 </html>
