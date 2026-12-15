@@ -234,19 +234,19 @@ section {
     font-size: 19px;
 }
   .product-price {
-    display: block !important;
-    visibility: visible !important;
-    color: #b8860b !important;
+    display: block;
+    color: #b8860b;
     font-weight: bold;
     font-size: 17px;
     margin: 18px 0;
     padding: 10px;
     background: #fff4d6;
     border-radius: 8px;
-    .product-image {
+}
+.product-image {
     display: block;
-    width: 130px !important;
-    max-width: 130px !important;
+    width: 130px;
+    max-width: 130px;
     height: auto;
     max-height: 130px;
     object-fit: contain;
@@ -254,9 +254,7 @@ section {
     border-radius: 12px;
     border: 1px solid #e0e6ee;
     background: #ffffff;
-  }
 }
-
 .product-button {
     display: inline-block;
     background: var(--navy);
@@ -268,8 +266,12 @@ section {
     font-weight: bold;
     transition: 0.3s;
 }
-
-.product-button:hover {.details-button {
+.product-button:hover {
+    background: var(--gold);
+    color: var(--navy);
+    transform: translateY(-3px);
+}
+.details-button {
     display: inline-block;
     background: #fff4d6;
     color: #173d65;
@@ -281,16 +283,11 @@ section {
     font-weight: bold;
     transition: 0.3s;
 }
-
 .details-button:hover {
     background: #d6aa45;
     color: #07182e;
     transform: translateY(-3px);
-  }
-    background: var(--gold);
-    color: var(--navy);
-    transform: translateY(-3px);
-  }
+}
 .about {
     background: linear-gradient(135deg, #f4f7fb, #ffffff);
     text-align: center;
@@ -431,7 +428,6 @@ footer strong {
     section {
         padding: 40px 5%;
     }
-}
 }
 </style>
 </head>
