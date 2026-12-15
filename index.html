@@ -913,32 +913,38 @@ mgSignature:"С уважением, Азизулла Амин"
 
 function changeLang(lang) {
     const t = translations[lang];
+    if (!t) return;
+
     document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "fa" || lang === "ps" ? "rtl" : "ltr";
+    document.documentElement.dir = (lang === "fa" || lang === "ps") ? "rtl" : "ltr";
 
     document.querySelectorAll("[data-i]").forEach(el => {
         const key = el.getAttribute("data-i");
-        if (t[key]) el.textContent = t[key];
+        if (Object.prototype.hasOwnProperty.call(t, key) && typeof t[key] === "string") {
+            el.textContent = t[key];
+        }
     });
 
-    document.getElementById("customerName").placeholder = t.name;
-    document.getElementById("customerPhone").placeholder = t.phone;
-    document.getElementById("customerMessage").placeholder = t.message;
+    const nameField = document.getElementById("customerName");
+    const phoneField = document.getElementById("customerPhone");
+    const messageField = document.getElementById("customerMessage");
+
+    if (nameField && t.name) nameField.placeholder = t.name;
+    if (phoneField && t.phone) phoneField.placeholder = t.phone;
+    if (messageField && t.message) messageField.placeholder = t.message;
 
     document.querySelectorAll(".languages button").forEach(btn => {
         btn.classList.remove("active");
-    });
-    document.querySelectorAll(".languages button").forEach(btn => {
+        const label = btn.textContent.trim();
         if (
-            (lang === "fa" && btn.textContent === "دری") ||
-            (lang === "ps" && btn.textContent === "پښتو") ||
-            (lang === "en" && btn.textContent === "English") ||
-            (lang === "ru" && btn.textContent === "Русский")
+            (lang === "fa" && label === "دری") ||
+            (lang === "ps" && label === "پښتو") ||
+            (lang === "en" && label === "English") ||
+            (lang === "ru" && label === "Русский")
         ) btn.classList.add("active");
     });
 }
 
-  
 document.getElementById("orderForm").addEventListener("submit", function(event) {
     event.preventDefault();
 
